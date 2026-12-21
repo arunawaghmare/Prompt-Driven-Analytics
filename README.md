@@ -1,143 +1,138 @@
-## Self-service Analysis using PandasAI, Streamlit, and Open AI (Talk to CSV)
+:::writing{variant="document" id="73182"}
+# Prompt Driven Analytics for Business Users
 
-![PandasAI](./assets/pandas-ai.jpg)
+## Project Overview
 
-### Project Overview
-Empower yourself to delve into data, generate insights, and answer questions with ease through this self-service analytics application powered by PandasAI and OpenAI. This beginner-friendly guide equips you with the tools and knowledge to transform raw data into actionable intelligence.
+Prompt Driven Analytics for Business Users is a web-based data analytics application developed using Python and Streamlit. It allows business users to analyse CSV datasets by asking questions in simple English instead of writing Python code or SQL queries.
 
-While this project primarily focuses on data-driven insights using PandasAI and OpenAI, it could be further enhanced with chatbot capabilities. This integration would enable users to ask questions in natural language and receive context-relevant responses in the world of pandas-like analysis.
+The application uses Pandas for data processing and calculations, while Ollama runs the Gemma 3 language model locally to support natural-language interaction.
 
-### Tech Stack
-* [**Streamlit**](https://streamlit.io/): A web app framework for Python.
-* [**PandasAI**](https://docs.pandas-ai.com/en/latest/): a Python library that adds Generative AI capabilities to pandas, the popular data analysis and manipulation tool
-* [**Open AI**](https://platform.openai.com/docs/overview): A service to call the llm and pass it to PandasAI
+## Objectives
 
-### Features
-1. Chat to csv file as pandas dataframe
-2. Ease of use: PandasAI is designed to be easy to use, even if you are not familiar with generative AI or with pandas. You can simply ask questions to your data in natural language, and PandasAI will generate the code to answer your question.
-3. Power: PandasAI can be used to perform a wide variety of tasks, including 
-    * data exploration
-    * analysis
-    * visualization
-    * cleaning
-    * imputation
-    * feature engineering.
+- Make data analytics easier for non-technical users.
+- Allow users to upload and analyse CSV datasets.
+- Answer business questions using natural language.
+- Display important business performance indicators (KPIs).
+- Generate charts for better understanding of data.
 
-**`Screenshot 1:`** _Return top 5 cities in a table_
+## Technologies Used
 
-![Screenshot1](./assets/screenshot3.png)
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | Web application interface |
+| Pandas | Data processing and calculations |
+| Ollama | Runs the local language model |
+| Gemma 3 | Natural-language interaction |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
 
-### Installation
-Follow the steps below to set up and run the PDF chatbot:
+## Main Features
 
-#### 1. Clone the Repository
+1. **CSV File Upload:** Upload business datasets in CSV format.
+2. **Data Preview:** View dataset records, columns and missing values.
+3. **Natural Language Queries:** Ask questions in simple English.
+4. **KPI Dashboard:** Calculate total, average, maximum, minimum and count.
+5. **Category Filtering:** Filter data based on available categorical columns.
+6. **Target Tracking:** Compare selected KPI values against a user-defined target.
+7. **Data Visualization:** Generate bar charts, line charts and scatter plots.
+8. **Question History:** Review previously asked questions.
+
+## Datasets Used
+
+### 1. E-commerce Dataset
+Used for analysing sales, profit, quantity, categories and sub-categories.
+
+### 2. Indian Job Market Dataset
+Used for analysing job titles, locations, states and salary information.
+
+### 3. Indian Startup Funding Dataset
+Used for analysing startup funding, industries, cities and investment amounts.
+
+## System Workflow
+
+1. User uploads a CSV dataset.
+2. Pandas reads and prepares the dataset.
+3. The application displays a data preview and summary.
+4. User enters a question in natural language.
+5. The application identifies the requested operation and relevant columns.
+6. Pandas performs the required calculations.
+7. Ollama runs Gemma 3 to support language interaction and fallback responses.
+8. Streamlit displays the results, KPIs and charts.
+
+## Installation and Execution
+
+### Prerequisites
+
+- Python 3.10 or later
+- Ollama
+- Gemma 3 model
+
+### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/ridwanspace/openai-pandasai-streamlit.git
-cd openai-pandasai-streamlit
+git clone https://github.com/YOUR-USERNAME/Prompt-Driven-Analytics.git
+cd Prompt-Driven-Analytics
 ```
 
-#### 2. Install Dependencies
+### Step 2: Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 3. Run the App
+### Step 3: Install and run Gemma 3
+
+```bash
+ollama pull gemma3
+```
+
+Make sure the Ollama service is running.
+
+### Step 4: Run the application
+
 ```bash
 streamlit run app.py
 ```
 
-### How to use
-1. Enter your Open AI API Key. Get [here](https://platform.openai.com/api-keys) if you do not have one
-2. Upload your csv (we use this [file](./example_dataset/List%20of%20Orders.csv) in the demo )
-3. Start asking your prompt
+The application will open in your web browser.
 
-Here suggested prompts. Modify for your own needs.
+## Example Questions
 
-**Examples: 50 Queries to ask**
+- What is the total sales?
+- What is the total profit?
+- Which category has the highest sales?
+- What is the average salary?
+- Which startup received the highest funding?
+- Which location has the most job records?
+- Show the top 5 categories by profit.
 
-**`Simple Queries`**
+## Advantages
 
-* Who ... most?
-* How many rows ...?
-* How many ... are from .... and have been ...?
-* Total for .....
-* How many ... from ....?
-* Create a pie chart for ...
-* Create a bar chart for ...
-* Plot a line chart ....
-* Calculate the sum for ....
-* Calculate the average for ...
-* Create a box plot to ....
-* How many ... has ...?
-* What is the .... in .....?
-* Plot the histogram of .... showing for each the... using different colors for each bar"
-* Plot the ... against ...
-* Return .... with count of distinct ....
+- Easy-to-use interface.
+- Reduces the need to write code for basic analytics.
+- Supports different CSV business datasets.
+- Performs calculations using Pandas.
+- Uses a locally running language model.
 
-**`Screenshot 2:`** _Return a pie chart_
+## Limitations
 
-![Screenshot 2](./assets/screenshot1.png)
+- Currently designed primarily for CSV datasets.
+- Natural-language query support depends on the implemented query patterns and available dataset columns.
+- Results depend on the quality and structure of the uploaded data.
+- Ollama and the Gemma 3 model must be installed locally.
 
-**`Complex Queries`**
+## Future Enhancements
 
-`Data Exploration:`
-* Who has the most frequent purchase in the dataset?
-* How many rows contain missing values in the "age" column?
-* How many employees are from the marketing department and have been with the company for more than 5 years?
-* What is the total revenue generated by each product category?
-* How many customers live in each city?
+- More flexible natural-language question understanding.
+- Automatic data cleaning and insights.
+- PDF and Excel report generation.
+- Data forecasting and trend analysis.
+- Support for additional file formats.
 
-`Trend Analysis:`
-* Create a pie chart showing the distribution of customer sentiment scores.
-* Plot a bar chart comparing sales figures across different quarters.
-* Generate a line chart to visualize website traffic trends over the past month.
-* Calculate the sum of monthly expenses for each department.
-* Determine the average rating for each movie genre.
+## Author
 
-`Advanced Insights:`
-* Create a box plot to compare income levels across different age groups.
-* How many unique product IDs appear in each customer's order history?
-* What is the average price of flights departing from each airport?
-* Plot the histogram of exam scores, highlighting the percentage of students within each grade range.
-* Visualize the correlation between temperature and ice cream sales.
-* Return the top 10 most popular products along with their distinct order count.
-
-`Custom Analysis:`
-* Identify customers who spent more than $1000 in the last quarter and live within a 10-mile radius of our store.
-* Find blog posts with the highest average engagement within the past year.
-* Group employees by department and calculate the average salary for each group.
-* Plot the distribution of house prices in different neighborhoods using a scatter plot.
-* Predict the likelihood of customer churn based on past purchase behavior.
-
-`Natural Language Queries:`
-* Which city has the most active social media users?
-* Are there any trends in customer complaints received over time?
-* How does website traffic differ between mobile and desktop users?
-* Tell me about the performance of our marketing campaigns across different channels.
-* Can you identify any potential outliers in the sales data?
-
-`Combining AI and Analytics:`
-* Summarize the key insights from this customer survey dataset.
-* Generate a text report describing the factors contributing to high employee turnover.
-* Predict the potential sales figures for next quarter based on historical data.
-* Recommend similar products to customers based on their past purchases.
-
-
-To learn how to use PandasAI in Notebook, please go to this [repo](https://github.com/ridwanspace/openai-pandasai/tree/main)
-
-### Cost
-Check this [pricing](https://openai.com/pricing) in Open AI
-
-### What's Next
-You may modify this code to read other sources like:
-* Excel
-* MySql
-* MongoDB
-* BigQuery
-* Redshift
-* Snowflake
-* Parquet
-* Json
-* etc
-
+**Aruna Vijay Waghmare**  
+Master of Computer Applications  
+SNDT Women's University  
+Mumbai, Maharashtra, India
