@@ -1,0 +1,6 @@
+Model,Total_Correct,Total_Questions,Overall Accuracy (%),Average Response Time (s)
+gemma3,84,90,93.33,3.85
+llama3.2,75,90,83.33,1.94
+mistral,74,90,82.22,2.07
+phi3:mini,74,90,82.22,2.05
+qwen2.5,82,90,91.11,2.8

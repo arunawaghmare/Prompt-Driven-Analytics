@@ -1,0 +1,16 @@
+Dataset,Model,Correct Answers,Total Questions,Accuracy (%),Average Response Time (s)
+Startup Funding,phi3:mini,24,30,80.0,1.63
+Startup Funding,llama3.2,25,30,83.33,2.95
+Startup Funding,mistral,24,30,80.0,2.21
+Startup Funding,gemma3,27,30,90.0,4.93
+Startup Funding,qwen2.5,29,30,96.67,3.66
+Order Details,phi3:mini,24,30,80.0,1.27
+Order Details,llama3.2,27,30,90.0,1.47
+Order Details,mistral,26,30,86.67,1.9
+Order Details,gemma3,30,30,100.0,3.26
+Order Details,qwen2.5,28,30,93.33,2.34
+Job Market India,phi3:mini,26,30,86.67,3.26
+Job Market India,llama3.2,23,30,76.67,1.39
+Job Market India,mistral,24,30,80.0,2.09
+Job Market India,gemma3,27,30,90.0,3.36
+Job Market India,qwen2.5,25,30,83.33,2.4
