@@ -1,4 +1,4 @@
-:::writing{variant="document" id="73182"}
+
 # Prompt Driven Analytics for Business Users
 
 ## Project Overview
